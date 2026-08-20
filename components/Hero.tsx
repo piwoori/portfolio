@@ -6,7 +6,7 @@ export default function Hero() {
           Backend Developer
         </p>
 
-        <h1 className="max-w-4xl text-5xl font-semibold leading-tight tracking-tight md:text-7xl">
+        <h1 className="max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-7xl">
           Building better
           <br />
           backend systems.
@@ -18,7 +18,7 @@ export default function Hero() {
           백엔드 개발자 피우리입니다.
         </p>
 
-        <div className="mt-10 flex gap-4">
+        <div className="mt-10 flex flex-wrap gap-4">
           <a
             href="#projects"
             className="rounded-full bg-white px-6 py-3 text-sm font-medium text-black"
