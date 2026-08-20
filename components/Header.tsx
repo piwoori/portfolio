@@ -21,6 +21,10 @@ export default function Header() {
         <a href="#contact" className="hover:text-white">
           Contact
         </a>
+        
+        <a href="#experience" className="hover:text-white">
+          Experience
+        </a>
       </nav>
     </header>
   );
