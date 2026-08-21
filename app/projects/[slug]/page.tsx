@@ -217,11 +217,20 @@ export default async function ProjectPage({
             Result
           </p>
 
-          <div className="space-y-3">
+          <div className="grid gap-4 md:grid-cols-2">
             {project.result.map((item) => (
-              <p key={item} className="text-lg text-neutral-300">
-                {item}
-              </p>
+              <div
+                key={item.title}
+                className="rounded-2xl border border-neutral-800 p-6"
+              >
+                <p className="text-lg font-medium text-white">
+                  {item.title}
+                </p>
+
+                <p className="mt-2 leading-7 text-neutral-500">
+                  {item.description}
+                </p>
+              </div>
             ))}
           </div>
         </section>

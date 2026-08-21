@@ -22,7 +22,10 @@ export type Project = {
     result: string;
   }[];
 
-  result: string[];
+  result: {
+    title: string;
+    description: string;
+  }[];
   retrospective: string;
 };
 
@@ -98,9 +101,21 @@ export const projects: Project[] = [
     ],
 
     result: [
-      "2025 한국정보기술학회 하계종합학술대회 우수논문상 동상",
-      "프로젝트 결과 기반 학술 논문 작성",
-      "YOLOv8 기반 특별구역·차량 객체 탐지 시스템 구현"
+      {
+        title: "우수논문상 동상",
+        description:
+          "2025 한국정보기술학회 하계종합학술대회 대학생 논문경진대회"
+      },
+      {
+        title: "학술 논문 작성",
+        description:
+          "특별 구역 불법 주차 대응을 위한 스마트폰 기반 AI 감지 시스템 개발"
+      },
+      {
+        title: "AI Detection System",
+        description:
+          "YOLOv8 기반 특별구역·차량 객체 탐지 및 불법 주차 판단"
+      }
     ],
 
     retrospective:
@@ -137,7 +152,16 @@ export const projects: Project[] = [
         result: "토큰 재사용 위험을 줄이고 토큰 생명주기를 명확하게 관리했습니다.",
       },
     ],
-    result: ["JWT 인증 구조 구현", "Redis 기반 토큰 관리"],
+    result: [
+      {
+        title: "JWT Authentication",
+        description: "JWT 기반 인증 구조 구현"
+      },
+      {
+        title: "Token Management",
+        description: "Redis 기반 토큰 관리"
+      }
+    ],
     retrospective:
       "인증 시스템은 단순히 토큰을 발급하는 것이 아니라 토큰의 전체 생명주기를 관리하는 것이 중요하다는 점을 배웠습니다.",
   },
@@ -164,7 +188,16 @@ export const projects: Project[] = [
         result: "코드 구조가 단순해지고 유지보수가 쉬워졌습니다.",
       },
     ],
-    result: ["개인 프로젝트"],
+    result: [
+      {
+        title: "추가 예정",
+        description: "추가 예정"
+      },
+      {
+        title: "추가 예정",
+        description: "추가 예정"
+      }
+    ],
     retrospective:
       "기능 구현뿐 아니라 코드의 책임을 분리하는 설계가 중요하다는 점을 배웠습니다.",
   },
@@ -191,7 +224,16 @@ export const projects: Project[] = [
         result: "AI 모델을 실제 서비스 형태로 확장할 수 있는 구조를 만들었습니다.",
       },
     ],
-    result: ["은상", "논문 작성"],
+    result: [
+      {
+        title: "추가 예정",
+        description: "추가 예정"
+      },
+      {
+        title: "추가 예정",
+        description: "추가 예정"
+      }
+    ],
     retrospective:
       "AI 모델 자체뿐 아니라 실제 서비스로 연결하기 위한 서버 구조가 중요하다는 점을 경험했습니다.",
   },
