@@ -46,7 +46,7 @@ export default function Projects() {
                       src={project.image}
                       alt={`${project.title} preview`}
                       fill
-                      className="object-cover transition duration-500 group-hover:scale-[1.02]"
+                      className="object-contain p-4 transition duration-500 group-hover:scale-[1.02]"
                     />
                   </div>
 

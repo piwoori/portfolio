@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
@@ -45,7 +46,15 @@ export default async function ProjectPage({
           </p>
         </div>
 
-        <div className="mt-16 min-h-96 rounded-3xl bg-neutral-900" />
+        <div className="relative mt-16 aspect-[16/9] overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-900">
+          <Image
+            src={project.image}
+            alt={`${project.title} preview`}
+            fill
+            priority
+            className="object-contain p-6"
+          />
+        </div>
 
         <div className="mt-24 grid gap-16 md:grid-cols-[1fr_2fr]">
           <div>
