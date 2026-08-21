@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pi Woori Portfolio
+
+개발 프로젝트와 경험을 정리한 개인 포트폴리오 웹사이트입니다.
+
+프로젝트의 결과물뿐만 아니라 **문제 정의, 담당 역할, 기술적 의사결정, 문제 해결 과정과 회고**를 함께 보여주는 것을 목표로 제작했습니다.
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+## Features
+
+- 반응형 포트폴리오 웹사이트
+- 프로젝트 목록 및 상세 페이지
+- 프로젝트별 기술 스택
+- 프로젝트 Architecture
+- Problem & Solution
+- 프로젝트 성과 및 회고
+- GitHub / Email 연결
+
+## Project Structure
+
+```text
+portfolio/
+├── app/
+│   ├── projects/
+│   │   └── [slug]/
+│   │       └── page.tsx
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── components/
+│   ├── About.tsx
+│   ├── Contact.tsx
+│   ├── Experience.tsx
+│   ├── Header.tsx
+│   ├── Hero.tsx
+│   ├── Projects.tsx
+│   └── Skills.tsx
+│
+├── data/
+│   └── projects.ts
+│
+└── public/
+    └── projects/
+```
+
+프로젝트 정보는 `data/projects.ts`에서 관리하며, 프로젝트 상세 페이지는 Next.js Dynamic Route를 사용해 생성됩니다.
 
 ## Getting Started
 
-First, run the development server:
+저장소를 clone합니다.
+
+```bash
+git clone https://github.com/piwoori/portfolio.git
+cd portfolio
+```
+
+패키지를 설치합니다.
+
+```bash
+npm install
+```
+
+개발 서버를 실행합니다.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 아래 주소로 접속합니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Projects
 
-## Learn More
+포트폴리오에 포함할 프로젝트는 현재 정리 및 업데이트 중입니다.
 
-To learn more about Next.js, take a look at the following resources:
+각 프로젝트에서는 다음 내용을 확인할 수 있도록 구성하고 있습니다.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Overview
+- Role
+- Tech Stack
+- Architecture
+- Key Features
+- Problem & Solution
+- Result
+- Retrospective
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+배포 예정입니다.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+배포 완료 후 포트폴리오 URL을 추가할 예정입니다.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contact
+
+- GitHub: @piwoori
+- Email: piwoori_@naver.com
+
+---
+
+© 2026 Woori Pi
