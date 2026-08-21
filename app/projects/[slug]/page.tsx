@@ -106,6 +106,35 @@ export default async function ProjectPage({
           </div>
         </section>
 
+        {project.architectureImage && (
+          <section className="mt-32 border-t border-neutral-800 pt-16">
+            <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
+              <div>
+                <p className="text-sm uppercase tracking-[0.2em] text-neutral-500">
+                  Architecture
+                </p>
+              </div>
+
+              <div>
+                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900">
+                  <Image
+                    src={project.architectureImage}
+                    alt={`${project.title} system architecture`}
+                    fill
+                    className="object-contain p-6"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {project.architectureDescription && (
+          <p className="mt-6 leading-8 text-neutral-400">
+            {project.architectureDescription}
+          </p>
+        )}
+
         <section className="mt-32 border-t border-neutral-800 pt-16">
           <p className="mb-10 text-sm uppercase tracking-[0.2em] text-neutral-500">
             Key Features

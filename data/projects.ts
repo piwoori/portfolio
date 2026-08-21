@@ -11,12 +11,17 @@ export type Project = {
   role: string[];
   overview: string;
   features: string[];
+
+  architectureImage?: string;
+  architectureDescription?: string;
+
   problems: {
     problem: string;
     cause: string;
     solution: string;
     result: string;
   }[];
+
   result: string[];
   retrospective: string;
 };
@@ -25,32 +30,81 @@ export const projects: Project[] = [
   {
     id: 1,
     title: "LOTIFY",
-    subtitle: "Illegal Parking Detection System",
-    description: "AI 기반 불법 주차 탐지 시스템",
-    techStack: ["Spring Boot", "Python", "YOLO"],
+    subtitle: "Smartphone-based AI Illegal Parking Detection System",
+    description:
+      "YOLOv8을 활용해 특별구역과 차량을 인식하고 불법 주차 여부를 판단하는 스마트폰 기반 AI 시스템",
+    techStack: [
+      "Python",
+      "YOLOv8",
+      "PyTorch",
+      "OpenCV",
+      "FastAPI"
+    ],
     slug: "lotify",
     image: "/projects/lotify.png",
+    architectureImage: "/projects/lotify-architecture.png",
+    architectureDescription:
+      "모바일 클라이언트와 API 서버, AI 추론 서버를 분리했습니다. FastAPI 기반 API 서버가 사용자 및 서비스 데이터를 처리하고, Python·YOLOv8·PyTorch 기반 AI 서버가 객체 탐지를 담당하는 구조입니다.",
 
-    period: "202X.XX - 202X.XX",
-    role: ["Team Leader", "Backend", "AI"],
-    overview:
-      "불법 주차 문제를 해결하기 위해 AI 기반 객체 탐지 기술을 활용한 프로젝트입니다.",
-    features: [
-      "불법 주차 차량 탐지",
-      "탐지 결과 서버 전달",
-      "탐지 데이터 관리",
+    period: "2025.03 - 2025.06",
+
+    role: [
+      "Team Leader",
+      "AI Model Development",
+      "Research & Paper Writing"
     ],
+
+    overview:
+      "장애인 주차구역, 소화전, 어린이 보호구역 등 특별구역의 불법 주차 문제를 해결하기 위해 개발한 스마트폰 기반 AI 감지 시스템입니다. 팀장으로서 프로젝트 진행을 조율하고, AI 파트를 담당해 YOLOv8 기반 객체 탐지 모델과 불법 주차 판단 로직을 개발했습니다. 프로젝트 결과를 기반으로 논문 작성에도 참여했습니다.",
+
+    features: [
+      "YOLOv8 기반 특별구역 객체 탐지",
+      "차량 객체 탐지",
+      "차량과 특별구역의 위치 관계를 이용한 불법 주차 판단",
+      "이미지 파일 및 Base64 기반 AI 탐지 API",
+      "약 10,000장의 학습 데이터셋 구성",
+      "LabelImg 기반 수작업 어노테이션",
+      "회전·크기 변경·밝기 조절 기반 데이터 증강"
+    ],
+
     problems: [
       {
-        problem: "탐지 결과를 안정적으로 서버에 전달해야 했습니다.",
-        cause: "AI 처리 결과와 백엔드 데이터 흐름이 분리되어 있었습니다.",
-        solution: "탐지 결과 전달 구조를 정리하고 API 흐름을 재설계했습니다.",
-        result: "AI와 백엔드 간 데이터 전달 과정을 안정화했습니다.",
+        problem:
+          "특별구역과 차량을 각각 탐지하는 것만으로는 실제 불법 주차 여부를 판단할 수 없었습니다.",
+
+        cause:
+          "객체 탐지 모델은 차량과 특별구역의 Bounding Box를 반환하지만, 두 객체가 한 이미지에 존재한다는 사실만으로는 차량이 해당 특별구역에 주차했다고 판단할 수 없었기 때문입니다.",
+
+        solution:
+          "차량과 특별구역 Bounding Box의 중심 좌표를 계산하고 두 중심점 사이의 거리를 비교하는 판단 로직을 구현했습니다. 이미지 크기에 따라 판단 기준이 달라지는 문제를 줄이기 위해 이미지 대각선 길이를 기준으로 거리 임계값을 계산하도록 구성했습니다.",
+
+        result:
+          "YOLO 객체 탐지 결과를 단순히 화면에 표시하는 수준에서 끝내지 않고, 차량과 특별구역의 공간적 관계를 분석해 불법 주차 여부를 판단하는 서비스 로직으로 확장했습니다."
       },
+
+      {
+        problem:
+          "스마트폰으로 촬영되는 다양한 환경에서도 특별구역과 차량을 안정적으로 탐지해야 했습니다.",
+
+        cause:
+          "촬영 거리와 각도, 조명 등 실제 촬영 환경에 따라 객체의 형태와 밝기가 달라질 수 있고, 특정 클래스에 데이터가 편중되면 일반화 성능이 떨어질 수 있었습니다.",
+
+        solution:
+          "실제 촬영 이미지와 공개 교통 이미지 데이터를 활용해 약 10,000장의 데이터셋을 구성했습니다. LabelImg를 사용해 직접 어노테이션하고, 회전·크기 변경·밝기 조절 등의 데이터 증강을 적용했으며 데이터를 학습·검증·테스트 세트로 8:1:1 비율로 분리했습니다.",
+
+        result:
+          "다양한 촬영 환경을 고려한 학습 데이터셋을 구성하고 특별구역과 차량을 동시에 인식할 수 있는 YOLOv8 기반 객체 탐지 모델을 구축했습니다."
+      }
     ],
-    result: ["프로젝트 수상", "논문 작성"],
+
+    result: [
+      "2025 한국정보기술학회 하계종합학술대회 우수논문상 동상",
+      "프로젝트 결과 기반 학술 논문 작성",
+      "YOLOv8 기반 특별구역·차량 객체 탐지 시스템 구현"
+    ],
+
     retrospective:
-      "AI 모델과 백엔드 시스템을 함께 설계하면서 서비스 전체 흐름을 이해할 수 있었습니다.",
+      "AI 모델의 정확도만 높이는 것보다 탐지 결과를 실제 서비스의 판단 로직으로 연결하는 과정이 중요하다는 점을 경험했습니다. 또한 팀장으로서 AI, 백엔드, 프론트엔드 파트의 진행 상황을 조율했고, 프로젝트 결과를 논문으로 정리하면서 구현한 기술을 문제 정의와 실험 결과의 관점에서 설명하는 경험을 할 수 있었습니다."
   },
 
   {
