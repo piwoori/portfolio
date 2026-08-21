@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { projects } from "@/data/projects";
 
 export default function Projects() {
@@ -21,7 +22,7 @@ export default function Projects() {
         {projects.map((project) => (
           <article
             key={project.id}
-            className="group border-t border-neutral-800 py-16 last:border-b"
+            className="group border-t border-neutral-800 py-20 last:border-b"
           >
             <Link href={`/projects/${project.slug}`}>
               <div className="grid gap-10 md:grid-cols-[1fr_1.5fr]">
@@ -30,7 +31,7 @@ export default function Projects() {
                     {String(project.id).padStart(2, "0")}
                   </p>
 
-                  <h3 className="text-3xl font-semibold tracking-tight md:text-4xl">
+                  <h3 className="text-3xl font-semibold tracking-tight transition duration-300 group-hover:text-neutral-300 md:text-4xl">
                     {project.title}
                   </h3>
 
@@ -40,11 +41,16 @@ export default function Projects() {
                 </div>
 
                 <div>
-                  <div className="mb-8 flex min-h-64 items-center justify-center rounded-2xl bg-neutral-900 text-sm text-neutral-700 transition duration-300 group-hover:bg-neutral-800">
-                    PROJECT PREVIEW
+                  <div className="relative mb-8 min-h-72 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 transition duration-500 group-hover:border-neutral-700">
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} preview`}
+                      fill
+                      className="object-cover transition duration-500 group-hover:scale-[1.02]"
+                    />
                   </div>
 
-                  <p className="text-lg text-neutral-300">
+                  <p className="text-lg leading-8 text-neutral-300">
                     {project.description}
                   </p>
 
@@ -52,15 +58,15 @@ export default function Projects() {
                     {project.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-neutral-800 px-3 py-1 text-xs text-neutral-400"
+                        className="rounded-full border border-neutral-800 px-3 py-1 text-xs text-neutral-400 transition duration-300 group-hover:border-neutral-700"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  <p className="mt-8 text-sm text-neutral-400 transition group-hover:text-white">
-                    View Project ↗
+                  <p className="mt-8 inline-flex items-center gap-2 text-sm text-neutral-400 transition duration-300 group-hover:translate-x-1 group-hover:text-white">
+                    View Project <span>↗</span>
                   </p>
                 </div>
               </div>

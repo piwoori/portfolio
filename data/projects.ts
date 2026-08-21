@@ -5,6 +5,7 @@ export type Project = {
   description: string;
   techStack: string[];
   slug: string;
+  image: string;
 
   period: string;
   role: string[];
@@ -28,6 +29,7 @@ export const projects: Project[] = [
     description: "AI 기반 불법 주차 탐지 시스템",
     techStack: ["Spring Boot", "Python", "YOLO"],
     slug: "lotify",
+    image: "/projects/lotify.png",
 
     period: "202X.XX - 202X.XX",
     role: ["Team Leader", "Backend", "AI"],
@@ -58,6 +60,7 @@ export const projects: Project[] = [
     description: "인증과 인가를 중심으로 설계한 보안 플랫폼",
     techStack: ["Spring Boot", "Redis", "JWT"],
     slug: "sap",
+    image: "/projects/sap.png",
 
     period: "2026",
     role: ["Backend"],
@@ -92,6 +95,7 @@ export const projects: Project[] = [
     description: "감정과 회고를 기록하는 AI 기반 서비스",
     techStack: ["Node.js", "FastAPI", "PostgreSQL"],
     slug: "growlog",
+    image: "/projects/growlog.png",
 
     period: "202X",
     role: ["Backend", "AI"],
@@ -118,6 +122,7 @@ export const projects: Project[] = [
     description: "시각장애인을 위한 AI 재활용 보조 시스템",
     techStack: ["Python", "YOLOv5"],
     slug: "re-treiver",
+    image: "/projects/re-treiver.png",
 
     period: "2024",
     role: ["Server Architecture", "Research"],

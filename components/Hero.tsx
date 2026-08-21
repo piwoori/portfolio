@@ -21,7 +21,7 @@ export default function Hero() {
         <div className="mt-10 flex flex-wrap gap-4">
           <a
             href="#projects"
-            className="rounded-full bg-white px-6 py-3 text-sm font-medium text-black"
+            className="rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition duration-300 hover:-translate-y-0.5 hover:bg-neutral-200"
           >
             View Projects
           </a>
@@ -30,7 +30,7 @@ export default function Hero() {
             href="https://github.com/piwoori"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-neutral-700 px-6 py-3 text-sm font-medium text-white"
+            className="rounded-full border border-neutral-700 px-6 py-3 text-sm font-medium text-white transition duration-300 hover:-translate-y-0.5 hover:border-neutral-500"
           >
             GitHub ↗
           </a>
